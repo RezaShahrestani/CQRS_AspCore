@@ -5,34 +5,39 @@
 _Last updated: 2026-11-26_
 
 ## Product
-**SupplierReady** (working title). An AI copilot that helps EU/Danish SMEs answer supplier questionnaires (security, GDPR, NIS2, later ESG/VSME) in the buyer's original Excel/Word file, with every answer cited to the company's own policies and previous answers.
-Full rationale: [`01-product-discovery.md`](01-product-discovery.md).
+**PlanSmith** (working name). An open-source AI agent for SQL Server performance tuning. It diagnoses slow queries, tests candidate fixes on a sandbox database, and reports only measured improvements. It ships as a `dotnet tool` CLI and an MCP server, with a public benchmark.
+Rationale: [`02-pivot-portfolio-first.md`](02-pivot-portfolio-first.md). Earlier discovery (parked idea A): [`01-product-discovery.md`](01-product-discovery.md).
+
+## Goals (priority order)
+1. Portfolio weight as an AI engineer (agents, tool use, evals, safety, public results).
+2. Real usage by SQL Server developers/DBAs.
+3. Optional later monetisation.
 
 ## Current phase
-**Phase 1: Research & validation.** Product selected; **demand NOT yet validated.**
+**Phase 2: Architecture & setup** (pending founder confirmation of the pivot).
 
 ## Decisions
 | # | Decision | Reason | Date |
 |---|---|---|---|
-| D1 | Pursue Supplier Questionnaire Copilot (idea A) | Best mix of recurring pain, SME price gap, AI need, founder fit | 2026-11-26 |
-| D2 | First segment: Danish IT services/MSP/small SaaS, 10–100 staff | Most questionnaires (NIS2 flow-down), reachable | 2026-11-26 |
-| D3 | Stack: .NET 10, ASP.NET Core, Blazor Web App, PostgreSQL, Azure Container Apps (EU), Claude API via official C# SDK | Simplicity, solo speed, low cost (see discovery §7) | 2026-11-26 |
-| D4 | Modular monolith; no CQRS/MediatR/microservices/vector DB in MVP | Avoid premature complexity | 2026-11-26 |
-| D5 | No company registration until first paid pilot | Validate first | 2026-11-26 |
+| D1 | ~~Supplier Questionnaire Copilot~~ → **parked** | Founder: avoid GDPR/regulation-heavy domains | 2026-11-26 |
+| D2 | Build verified SQL Server tuning agent | Strongest portfolio signal + founder's SQL Server/.NET strengths, low regulation | 2026-11-26 |
+| D3 | Local CLI + MCP server, bring-your-own API key, no SaaS | Zero hosting cost, no hosted customer data | 2026-11-26 |
+| D4 | .NET 10, Microsoft.Data.SqlClient + Dapper, Anthropic C# SDK, MCP C# SDK, xUnit + Testcontainers | Simple, fits diagnostic SQL workload | 2026-11-26 |
+| D5 | **No CQRS/MediatR/web UI** in v1. Plain SDK tool loop before any agent framework | Avoid unneeded complexity. Learn the fundamentals | 2026-11-26 |
+| D6 | Public benchmark is a v1 requirement | Evals are the key portfolio signal | 2026-11-26 |
 
 ## Completed
-- Market research, 3 candidates compared, recommendation (discovery doc).
+- Market research and first recommendation (01).
+- Pivot analysis and new recommendation (02).
 
-## Next steps (in order)
-1. Founder reviews recommendation and challenges it.
-2. Write the interview script + outreach message (target: 15 interviews).
-3. Collect 3 real questionnaires (anonymised) for the technical spike.
-4. Week 1 milestone: repo skeleton + XLSX→draft-answers spike.
+## Next steps
+1. Founder confirms pivot and name.
+2. Create a dedicated public GitHub repo (current repo name `CQRS_AspCore` no longer fits).
+3. Week 1 milestone: solution skeleton, CI, Docker SQL Server + sample DB, Query Store collector.
 
-## Outstanding questions
-- JYSK employment-contract side-business clause: check.
-- EU inference option for Claude (data residency): verify before first pilot.
-- Product name/domain availability.
+## Open questions
+- Which sample DB for the benchmark (Stack Overflow sample vs AdventureWorks)? Decide in week 1 based on size/realism.
+- Licence: MIT vs Apache-2.0 (Apache-2.0 if a Pro edition may follow).
 
 ## Known issues
 - None (no code yet).

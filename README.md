@@ -1,8 +1,9 @@
-# SupplierReady (working title)
+# PlanSmith (working name)
 
-AI-assisted supplier questionnaire answering for EU SMEs. Built with ASP.NET Core / .NET 10.
+An open-source AI agent for SQL Server performance tuning that **verifies** its fixes on a sandbox before recommending them. Built with .NET 10.
 
 - Project status: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)
-- Product discovery & recommendation: [`docs/01-product-discovery.md`](docs/01-product-discovery.md)
+- Why this project: [`docs/02-pivot-portfolio-first.md`](docs/02-pivot-portfolio-first.md)
+- Earlier discovery (parked): [`docs/01-product-discovery.md`](docs/01-product-discovery.md)
 
-_No code yet. Phase 1 (validation) in progress._
+_No code yet._
